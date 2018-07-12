@@ -28,11 +28,15 @@ When it comes to thread safety, a good design is the best protection you have. A
     - A memory barrier is a type of nonblocking synchronization tool used to ensure that memory operations occur in the correct order
     - You might declare a variable as volatile if its value could be changed at any time by an external source that the compiler may not be able to detect.
     - Because both memory barriers and volatile variables decrease the number of optimizations the compiler can perform, they should be used sparingly and only where needed to ensure correctness.
+
+
 - Locks
     - Locks are one of the most commonly used synchronization tools. You can use locks to protect a critical section of your code, which is a segment of code that only one thread at a time is allowed access.
     - type: Mutex, Recursive, read-write, distributed, spin, double-checked
         - read-write: This type of lock is typically used in larger-scale operations and can significantly improve performance if the protected data structure is read frequently and modified only occasionally.
     > - Note: Most types of locks also incorporate a memory barrier to ensure that any preceding load and store instructions are completed before entering the critical section.
+<br>
+- <img width="707" alt="screen shot 2018-07-12 at 11 18 44 am" src="https://user-images.githubusercontent.com/5119286/42609001-725a8b90-85c5-11e8-8e28-7900e38e84fa.png">
 
 
 
