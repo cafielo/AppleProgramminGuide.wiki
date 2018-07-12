@@ -41,6 +41,7 @@ When it comes to thread safety, a good design is the best protection you have. A
 
 
 - Conditions
+    > - A condition is another type of semaphore that allows threads to signal each other when a certain condition is true.
     - One way you might use a condition is to manage a pool of pending events. The event queue would use a condition variable to signal waiting threads when there were events in the queue. If one event arrives, the queue would signal the condition appropriately.
 - Perform Selector Routines
     - Cocoa applications have a convenient way of delivering messages in a synchronized manner to a single thread. The NSObject class declares methods for performing a selector on one of the application’s active threads. These methods let your threads deliver messages asynchronously with the guarantee that they will be performed synchronously by the target thread. For example, you might use perform selector messages to deliver results from a distributed computation to your application’s main thread 
@@ -59,6 +60,7 @@ When it comes to thread safety, a good design is the best protection you have. A
 ### Thread Safety and Signals
 - When it comes to threaded applications, nothing causes more fear or confusion than the issue of handling signals. Signals are a low-level BSD mechanism that can be used to deliver information to a process or manipulate it in some way.
 - In a multithreaded application, In other words, signals can be delivered to any thread of your application
+- The first rule for implementing signal handlers in applications is to avoid assumptions about which thread is handling the signal. 
 
 <br>
 
@@ -74,6 +76,8 @@ When it comes to thread safety, a good design is the best protection you have. A
 <br>
 
 ### Using Atomic Operations
+
+<img width="661" alt="screen shot 2018-07-12 at 11 26 12 am" src="https://user-images.githubusercontent.com/5119286/42609229-7f326b16-85c6-11e8-9ae8-8350b40b94a8.png">
 
 <br>
 
@@ -124,5 +128,4 @@ Guidelines for using Cocoa from multiple threads include the following:
 <br> 
 
 ### Core Foundation
-
 
