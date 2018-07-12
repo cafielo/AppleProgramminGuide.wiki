@@ -1,15 +1,16 @@
 ## About Threaded Programming
 
 
+<br><br>
 
 ## Thread Management
 
 
-
+<br><br>
 ## Run Loops
 
 
-
+<br><br>
 ## Synchronization
 
 The presence of multiple threads in an application opens up potential issues regarding safe access to resources from multiple threads of execution. Two threads modifying the same resource might interfere with each other in unintended ways.
@@ -17,8 +18,9 @@ The presence of multiple threads in an application opens up potential issues reg
 When it comes to thread safety, a good design is the best protection you have. Avoiding shared resources and minimizing the interactions between your threads makes it less likely for those threads to interfere with each other. A completely interference-free design is not always possible, however. In cases where your threads must interact, you need to use synchronization tools to ensure that when they interact, they do so safely
 
 
+<br>
 
-Synchronization Tools
+### Synchronization Tools
 - Atomic Operation
     - Atomic operations are a simple form of synchronization that work on simple data types.
 - Memory Barrier and Volatile Variables
@@ -29,41 +31,48 @@ Synchronization Tools
     - Locks are one of the most commonly used synchronization tools. You can use locks to protect a critical section of your code, which is a segment of code that only one thread at a time is allowed access.
     - type: Mutex, Recursive, read-write, distributed, spin, double-checked
         - read-write: This type of lock is typically used in larger-scale operations and can significantly improve performance if the protected data structure is read frequently and modified only occasionally.
-    - Note: Most types of locks also incorporate a memory barrier to ensure that any preceding load and store instructions are completed before entering the critical section.
+    - **Note: Most types of locks also incorporate a memory barrier to ensure that any preceding load and store instructions are completed before entering the critical section.**
+
+
+
 - Conditions
     - One way you might use a condition is to manage a pool of pending events. The event queue would use a condition variable to signal waiting threads when there were events in the queue. If one event arrives, the queue would signal the condition appropriately.
 - Perform Selector Routines
     - Cocoa applications have a convenient way of delivering messages in a synchronized manner to a single thread. The NSObject class declares methods for performing a selector on one of the application’s active threads. These methods let your threads deliver messages asynchronously with the guarantee that they will be performed synchronously by the target thread. For example, you might use perform selector messages to deliver results from a distributed computation to your application’s main thread 
 
 
+<br>
 
-Synchronization Costs and Performance
+### Synchronization Costs and Performance
 - Synchronization helps ensure the correctness of your code, but does so at the expense of performance. The use of synchronization tools introduces delays, even in uncontested cases
 - When designing your concurrent tasks, correctness is always the most important factor, but you should also consider performance factors as well.
 
 
 
+<br>
 
-Thread Safety and Signals
+### Thread Safety and Signals
 - When it comes to threaded applications, nothing causes more fear or confusion than the issue of handling signals. Signals are a low-level BSD mechanism that can be used to deliver information to a process or manipulate it in some way.
 - In a multithreaded application, In other words, signals can be delivered to any thread of your application
 
+<br>
 
-Tips for Thread-Safe Designs
+### Tips for Thread-Safe Designs
 - Avoid Synchronization Altogether
     - The best way to implement concurrency is to reduce the interactions and inter-dependencies between your concurrent tasks. If each task operates on its own private data set, it does not need to protect that data using locks. Even in situations where two tasks do share a common data set, you can look at ways of partitioning that set or providing each task with its own copy. Of course, copying data sets has its costs too, so you have to weigh those costs against the costs of synchronization before making your decision.
-    - 
 - Understand the Limits of Synchronization
 - Be Aware of Threats to Code Correctness
 - Watch Out for Deadlocks and Livelocks
     - Any time a thread tries to take more than one lock at the same time, there is a potential for a deadlock to occur. A deadlock occurs when two different threads hold a lock that the other one needs and then try to acquire the lock held by the other thread. 
 - Use Volatile Variables Correctly
 
+<br>
 
-Using Atomic Operations
+### Using Atomic Operations
 
+<br>
 
-Using Locks
+### Using Locks
 - Using a POSIX Mutex Lock
 - Using the NSLock class
 - Using the @sychrnoized Directive
@@ -74,18 +83,21 @@ Using Locks
         - An NSConditionLock object defines a mutex lock that can be locked and unlocked with specific values. 
     - NSDistributedLock Object
         - The NSDistributedLock class can be used by multiple applications on multiple hosts to restrict access to some shared resource, such as a file.
+<br>
 
-Using Conditions
+### Using Conditions
 - Using the NSCondition Class
 - Using POSIX Conditions
 
 
+<br><br>
 ## Thread Safety Summary
 
 
 
+<br>
 
-Cocoa
+### Cocoa
 
 Guidelines for using Cocoa from multiple threads include the following:
 * Immutable objects are generally thread-safe. Once you create them, you can safely pass these objects to and from threads. On the other hand, mutable objects are generally not thread-safe. To use mutable objects in a threaded application, the application must synchronize appropriately. 
@@ -104,9 +116,9 @@ Guidelines for using Cocoa from multiple threads include the following:
 - 
 - Core data Framework
 
+<br> 
 
-Core Foundation
-
+### Core Foundation
 
 
 
