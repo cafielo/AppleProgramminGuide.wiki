@@ -24,6 +24,7 @@ When it comes to thread safety, a good design is the best protection you have. A
 - Atomic Operation
     - Atomic operations are a simple form of synchronization that work on simple data types.
 - Memory Barrier and Volatile Variables
+    > - In order to achieve optimal performance, compilers often reorder assembly-level instructions to keep the instruction pipeline for the processor as full as possible. As part of this optimization, the compiler may reorder instructions that access main memory when it thinks doing so would not generate incorrect data. Unfortunately, it is not always possible for the compiler to detect all memory-dependent operations. If seemingly separate variables actually influence each other, the compiler optimizations could update those variables in the wrong order, generating potentially incorrect results.
     - A memory barrier is a type of nonblocking synchronization tool used to ensure that memory operations occur in the correct order
     - You might declare a variable as volatile if its value could be changed at any time by an external source that the compiler may not be able to detect.
     - Because both memory barriers and volatile variables decrease the number of optimizations the compiler can perform, they should be used sparingly and only where needed to ensure correctness.
@@ -31,7 +32,7 @@ When it comes to thread safety, a good design is the best protection you have. A
     - Locks are one of the most commonly used synchronization tools. You can use locks to protect a critical section of your code, which is a segment of code that only one thread at a time is allowed access.
     - type: Mutex, Recursive, read-write, distributed, spin, double-checked
         - read-write: This type of lock is typically used in larger-scale operations and can significantly improve performance if the protected data structure is read frequently and modified only occasionally.
-    - **Note: Most types of locks also incorporate a memory barrier to ensure that any preceding load and store instructions are completed before entering the critical section.**
+    > - Note: Most types of locks also incorporate a memory barrier to ensure that any preceding load and store instructions are completed before entering the critical section.
 
 
 
@@ -119,6 +120,5 @@ Guidelines for using Cocoa from multiple threads include the following:
 <br> 
 
 ### Core Foundation
-
 
 
